@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سایت من | قالب تک‌صفحه‌ای</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'custom-dark': '#1B2738', // Define your custom dark color
+                    },
+                    fontFamily: {
+                        vazirmatn: ['Vazirmatn', 'sans-serif'], // Define custom font family
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Apply Vazirmatn globally and ensure text direction is RTL */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            text-align: right; /* Ensure all text aligns right by default */
+            min-height: 100vh; /* Make sure body takes full viewport height */
+            display: flex;
+            flex-direction: column;
+            scroll-behavior: smooth;
+            background-color: #f9fafb; /* Light gray background for consistency */
+            color: #374151; /* Default text color */
+        }
+
+        /* Override Tailwind's default 'text-left' for 'text-start' in RTL context */
+        .text-start {
+            text-align: right !important; /* Use !important to ensure override */
+        }
+        
+        /* Ensure line-clamp works properly for multiline text truncation */
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Basic Hamburger Icon Styling (optional, can be replaced by SVG/Icon Font) */
+        .hamburger-icon {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 24px;
+            height: 20px;
+        }
+
+        .hamburger-icon span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: #1B2738; /* Custom dark color */
+            border-radius: 9px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Transform hamburger to 'X' on active state (optional) */
+        .hamburger-icon.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        .hamburger-icon.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-icon.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="flex flex-wrap sm:flex-nowrap justify-between items-center p-6 bg-white shadow-md z-10 sticky top-0 w-full">
+        <div aria-label="لوگو" class="bg-custom-dark text-white rounded-full w-14 h-14 flex items-center justify-center text-lg font-bold">
+            وقو
+        </div>
+        
+        <button id="hamburger-button" class="sm:hidden p-2 text-custom-dark focus:outline-none">
+            <div class="hamburger-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+
+        <nav id="navbar-menu" class="hidden sm:flex flex-col sm:flex-row w-full sm:w-auto mt-4 sm:mt-0">
+            <ul class="flex flex-col sm:flex-row gap-4 sm:gap-8 justify-center w-full sm:w-auto text-right sm:text-center items-end sm:items-center">
+                <li><a class="text-custom-dark font-bold text-lg hover:text-blue-600 transition duration-300" href="#home-section">خانه</a></li>
+                <li><a class="text-custom-dark font-bold text-lg hover:text-blue-600 transition duration-300" href="#blog-list-section">وبلاگ‌ها</a></li>
+                <li><a class="text-custom-dark font-bold text-lg hover:text-blue-600 transition duration-300" href="#blog-post-details-section">پست وبلاگ</a></li>
+                <li><a class="text-custom-dark font-bold text-lg hover:text-blue-600 transition duration-300" href="#form-section">فرم</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home-section" class="max-w-3xl mx-auto w-full px-4 py-10">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-custom-dark text-center mb-8">
+            صفحه اصلی
+        </h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="bg-white rounded-xl p-6 shadow-md flex flex-col items-center text-center">
+                <img alt="مسیر جنگلی با نور خورشید که از میان درختان عبور می‌کند" class="rounded-lg w-full h-48 object-cover mb-4" src="https://storage.googleapis.com/a1aa/image/51ebf785-5c27-4c04-3aaf-936951a52182.jpg">
+                <h2 class="text-xl font-extrabold text-custom-dark mb-2">عنوان پست اول</h2>
+                <p class="text-gray-700 leading-relaxed mb-4 line-clamp-3">این یک تستی است. در این خلاصه ای پست فرار می‌گیرد. این یک تستی است. در این خلاصه ای پست فرار می‌گیرد.</p>
+                <button class="mt-auto bg-white border border-gray-300 rounded-md px-4 py-2 font-extrabold text-custom-dark hover:bg-gray-100 transition duration-300">بیشتر بخوانید</button>
+            </article>
+            <article class="bg-white rounded-xl p-6 shadow-md flex flex-col items-center text-center">
+                <img alt="کوه‌های سبز و آسمان ابری در پس‌زمینه" class="rounded-lg w-full h-48 object-cover mb-4" src="https://storage.googleapis.com/a1aa/image/4f87543f-437d-4a3a-49b3-c6efa38398e2.jpg">
+                <h2 class="text-xl font-extrabold text-custom-dark mb-2">عنوان پست دوم</h2>
+                <p class="text-gray-700 leading-relaxed mb-4 line-clamp-3">این یک تستی است. در این خلاصه ای پست فرار می‌گیرد. این یک تستی است. در این خلاصه ای پست فرار می‌گیرد.</p>
+                <button class="mt-auto bg-white border border-gray-300 rounded-md px-4 py-2 font-extrabold text-custom-dark hover:bg-gray-100 transition duration-300">بیشتر بخوانید</button>
+            </article>
+            <article class="bg-white rounded-xl p-6 shadow-md flex flex-col items-center text-center">
+                <img alt="فنجان قهوه سفید روی یک بشقاب سفید روی میز چوبی" class="rounded-lg w-full h-48 object-cover mb-4" src="https://storage.googleapis.com/a1aa/image/ce94739a-3b4b-4627-e899-d15bb85ad069.jpg">
+                <h2 class="text-xl font-extrabold text-custom-dark mb-2">عنوان پست سوم</h2>
+                <p class="text-gray-700 leading-relaxed mb-4 line-clamp-3">این یک تستی است. در این خلاصه ای پست فرار می‌گیرد. این یک تستی است. در این خلاصه ای پست فرار می‌گیرد.</p>
+                <button class="mt-auto bg-white border border-gray-300 rounded-md px-4 py-2 font-extrabold text-custom-dark hover:bg-gray-100 transition duration-300">بیشتر بخوانید</button>
+            </article>
+        </div>
+    </section>
+
+    <section id="blog-list-section" class="max-w-3xl mx-auto w-full px-4 py-10">
+        <h1 class="text-3xl md:text-4xl font-extrabold mb-10 text-center text-custom-dark">
+            آخرین وبلاگ‌ها
+        </h1>
+        <div class="space-y-8">
+            <article class="flex flex-col sm:flex-row gap-6 items-center bg-white p-4 shadow-md rounded-xl">
+                <img alt="یک فنجان قهوه سفید روی میز چوبی کنار یک دفترچه و خودکار" class="rounded-lg w-full sm:w-48 h-32 object-cover flex-shrink-0" src="https://storage.googleapis.com/a1aa/image/77f08f5e-5f15-43b9-4b06-1bf47d04dbf9.jpg">
+                <div class="flex flex-col w-full text-start">
+                    <h2 class="font-bold text-lg mb-1">عنوان پست اول</h2>
+                    <time class="text-gray-600 mb-2 text-sm">۱۹ فروردین ۱۴۰۳</time>
+                    <p class="text-gray-700 leading-relaxed line-clamp-3">
+                        خلاصه‌ای از پست اول در اینجا قرار می‌گیرد. خلاصه‌ای از پست اول در اینجا قرار می‌گیرد.
+                    </p>
+                </div>
+            </article>
+            <article class="flex flex-col sm:flex-row gap-6 items-center bg-white p-4 shadow-md rounded-xl">
+                <img alt="درختی بزرگ در کنار مسیر خاکی در غروب آفتاب در یک دشت سبز" class="rounded-lg w-full sm:w-48 h-32 object-cover flex-shrink-0" src="https://storage.googleapis.com/a1aa/image/73470b29-94f1-44a3-2b12-1c6f1a71ffdf.jpg">
+                <div class="flex flex-col w-full text-start">
+                    <h2 class="font-bold text-lg mb-1">عنوان پست دوم</h2>
+                    <time class="text-gray-600 mb-2 text-sm">۱۸ فروردین ۱۴۰۳</time>
+                    <p class="text-gray-700 leading-relaxed line-clamp-3">
+                        خلاصه‌ای از پست دوم در اینجا قرار می‌گیرد. خلاصه‌ای از پست دوم در اینجا قرار می‌گیرد.
+                    </p>
+                </div>
+            </article>
+            <article class="flex flex-col sm:flex-row gap-6 items-center bg-white p-4 shadow-md rounded-xl">
+                <img alt="لپ‌تاپ باز روی میز چوبی کنار یک گلدان کوچک" class="rounded-lg w-full sm:w-48 h-32 object-cover flex-shrink-0" src="https://storage.googleapis.com/a1aa/image/78db9219-492c-4a18-5923-db98f530c65c.jpg">
+                <div class="flex flex-col w-full text-start">
+                    <h2 class="font-bold text-lg mb-1">عنوان پست سوم</h2>
+                    <time class="text-gray-600 mb-2 text-sm">۱۵ فروردین ۱۴۰۳</time>
+                    <p class="text-gray-700 leading-relaxed line-clamp-3">
+                        خامه ای از پست سوم اینجا قرار می گیرد. خامه ای از پست سوم اینجا قرار می گیرد.
+                    </p>
+                </div>
+            </article>
+            <article class="flex flex-col sm:flex-row gap-6 items-center bg-white p-4 shadow-md rounded-xl">
+                <img alt="یک دسته کتاب روی میز چوبی" class="rounded-lg w-full sm:w-48 h-32 object-cover flex-shrink-0" src="https://storage.googleapis.com/a1aa/image/9874cc97-3510-4175-ba7c-a6e93d6f988b.jpg">
+                <div class="flex flex-col w-full text-start">
+                    <h2 class="font-bold text-lg mb-1">عنوان پست چهارم</h2>
+                    <time class="text-gray-600 mb-2 text-sm">۱۳ فروردین ۱۴۰۳</time>
+                    <p class="text-gray-700 leading-relaxed line-clamp-3">
+                        خامه‌ای از پست چهارم قرار می‌گیرد. خامه‌ای از پست چهارم قرار می‌گیرد.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="blog-post-details-section" class="max-w-3xl mx-auto w-full px-4 py-10">
+        <div class="bg-white rounded-xl shadow-md w-full max-w-3xl mx-auto overflow-hidden">
+            <img alt="عکس رود در جنگل با درختان سبز و نور خورشید که از میان درختان می‌تابد" class="w-full h-64 object-cover" src="https://storage.googleapis.com/a1aa/image/bef2296a-1766-4684-aad4-dd83cd42138c.jpg">
+            <div class="p-6 md:p-8">
+                <h1 class="text-2xl md:text-3xl font-extrabold mb-3 text-gray-900 text-start">
+                    عنوان پست وبلاگ
+                </h1>
+                <p class="text-gray-700 mb-6 text-base text-start">
+                    <span class="font-semibold">نام نویسنده</span> : ۱۵ اردیبهشت ۱۴۰۳
+                </p>
+                <p class="text-gray-800 leading-relaxed mb-8 text-base text-start">
+                    دوبژناب سپیتحلیا رذووشل. نمریا همامد، ابراین خناب رواین. عفم ایژان اریزیان
+                    کندت اریپوبزنت نیماش شود.. یتزکما ستودره املی کوده درون برمترد مسیسد این
+                    دیابس اجیهاد کویر اینجام. حلین ذرین. اریژان اسپلایی کمد. نودرزک استالپاخ محالی
+                    خنب لس احتماسی چیدن کئ: نیتچرک که‌رسبی کمرا نود. نواپد و ماتئتران یود اپرد می
+                    کدربلا نمبون. مبوت. کند تندن است. ایبک. حیریه ابران میپید نیمذ یرtین دایرد. یه
+                    دور محها! یزان‌سال یود.
+                </p>
+                
+                <h2 class="text-xl font-extrabold mb-4 text-gray-900 text-start">
+                    نظرات
+                </h2>
+                <div class="space-y-6">
+                    <article class="flex items-start">
+                        <div class="flex-shrink-0 me-4">
+                            <img alt="آیکون کاربر به شکل دایره خاکستری روشن با حرف فرد" class="rounded-full w-10 h-10 object-cover" src="https://storage.googleapis.com/a1aa/image/972b353f-e197-444c-6406-4bca2520a80a.jpg">
+                        </div>
+                        <div class="text-gray-800 text-sm leading-relaxed w-full text-start">
+                            <p class="font-semibold mb-1">کاربر نمونه ۱</p>
+                            <p>این نظر نمونه است. اینجا متن نظر کاربر نمایش داده می‌شود.</p>
+                            <p class="text-gray-500 mt-1 text-xs">۱ ساعت پیش</p>
+                            <button class="text-blue-600 hover:underline mt-1 text-xs">پاسخ</button>
+                        </div>
+                    </article>
+                    <article class="flex items-start">
+                        <div class="flex-shrink-0 me-4">
+                            <img alt="آیکون کاربر به شکل دایره خاکستری روشن با حرف فرد" class="rounded-full w-10 h-10 object-cover" src="https://storage.googleapis.com/a1aa/image/972b353f-e197-444c-6406-4bca2520a80a.jpg">
+                        </div>
+                        <div class="text-gray-800 text-sm leading-relaxed w-full text-start">
+                            <p class="font-semibold mb-1">کاربر نمونه ۲</p>
+                            <p>ایبک نظیر دکثر است.</p>
+                            <p class="text-gray-500 mt-1 text-xs">۱۰ بیاد، پیتن</p>
+                            <button class="text-blue-600 hover:underline mt-1 text-xs">پاسخ</button>
+                        </div>
+                    </article>
+                    <article class="flex items-start">
+                        <div class="flex-shrink-0 me-4">
+                            <img alt="آیکون کاربر به شکل دایره خاکستری روشن با حرف فرد" class="rounded-full w-10 h-10 object-cover" src="https://storage.googleapis.com/a1aa/image/972b353f-e197-444c-6406-4bca2520a80a.jpg">
+                        </div>
+                        <div class="text-gray-800 text-sm leading-relaxed w-full text-start">
+                            <p class="font-semibold mb-1">کاربر نمونه ۳</p>
+                            <p>لطفا مقاله بیشترت این باره نویسید!</p>
+                            <p class="text-gray-500 mt-1 text-xs">۴ دناد، پیتن</p>
+                            <button class="text-blue-600 hover:underline mt-1 text-xs">پاسخ</button>
+                        </div>
+                    </article>
+                </div>
+
+                <h3 class="text-lg font-extrabold mb-3 mt-8 text-gray-900 text-start">
+                    نظر خود را بنویسید
+                </h3>
+                <input class="w-full border border-gray-300 rounded-md p-3 mb-4 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-start" placeholder="نام شما" type="text">
+                <textarea class="w-full border border-gray-300 rounded-md p-3 mb-6 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-y min-h-[80px] text-start" placeholder="نظر شما" rows="3"></textarea>
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-md transition duration-300">ارسال نظر</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="form-section" class="max-w-3xl mx-auto w-full px-4 py-10 flex justify-center">
+        <form class="bg-white rounded-3xl p-8 w-full max-w-3xl shadow-md" lang="fa">
+            <h1 class="text-3xl font-extrabold mb-8 text-gray-900 text-center">ایجاد پست جدید</h1>
+
+            <label for="post-title" class="block text-lg font-semibold mb-2 text-gray-900">عنوان</label>
+            <input id="post-title" name="post-title" type="text" placeholder="عنوان پست" class="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mb-6 text-start">
+
+            <label for="post-content" class="block text-lg font-semibold mb-2 text-gray-900">متن</label>
+            <textarea id="post-content" name="post-content" rows="6" placeholder="متن کامل پست" class="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-500 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 mb-8 resize-y text-start"></textarea>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xl rounded-xl py-4 transition duration-300">
+                ثبت پست
+            </button>
+        </form>
+    </section>
+
+    <footer class="bg-custom-dark text-white p-6 text-center mt-auto">
+        <p>کپی رایت &copy; ۲۰۲۵ سایت شما. تمام حقوق محفوظ است.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerButton = document.getElementById('hamburger-button');
+            const navbarMenu = document.getElementById('navbar-menu');
+            const navLinks = navbarMenu.querySelectorAll('a'); // Get all links inside the nav menu
+
+            hamburgerButton.addEventListener('click', function() {
+                navbarMenu.classList.toggle('hidden');
+                navbarMenu.classList.toggle('flex');
+                this.querySelector('.hamburger-icon').classList.toggle('active'); // Toggle 'active' class for animation
+            });
+
+            // Close the menu when a link is clicked (for single-page navigation)
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth < 640) { // Only close on small screens (sm: breakpoint)
+                        navbarMenu.classList.add('hidden');
+                        navbarMenu.classList.remove('flex');
+                        hamburgerButton.querySelector('.hamburger-icon').classList.remove('active');
+                    }
+                });
+            });
+
+            // Close the menu if screen resized from mobile to desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 640) { // sm breakpoint
+                    navbarMenu.classList.remove('hidden');
+                    navbarMenu.classList.add('flex');
+                    hamburgerButton.querySelector('.hamburger-icon').classList.remove('active');
+                } else {
+                    // Re-hide the menu if it was open on mobile and resized back
+                    navbarMenu.classList.add('hidden');
+                    navbarMenu.classList.remove('flex');
+                    hamburgerButton.querySelector('.hamburger-icon').classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
